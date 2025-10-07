@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes-Benz</title>
+  <link rel="stylesheet" href="FileCSS.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Top black navbar */
+    .topbar {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+    }
+    .topbar .left-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar .left-menu a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 25px;
+      font-size: 15px;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+    .topbar .left-menu a.active {
+      background: #111;
+    }
+    .topbar .left-menu a:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Dropdown Menu */
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-item > a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 25px;
+      font-size: 15px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-item > a:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    .nav-item > a .dropdown-arrow {
+      font-size: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-item:hover > a .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: white;
+      min-width: 220px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 12px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 20px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      margin-right: 0;
+    }
+
+    .dropdown-menu a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #333;
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(0, 0, 0, 0.05);
+      padding-left: 25px;
+    }
+
+    .dropdown-menu a:hover::before {
+      transform: scaleY(1);
+    }
+
+    .dropdown-menu a div {
+      font-weight: 600;
+      color: #000;
+    }
+
+    .dropdown-menu .dropdown-label {
+      display: block;
+      font-size: 11px;
+      color: #999;
+      margin-top: 2px;
+      font-weight: normal;
+    }
+    .topbar .logo img {
+      height: 30px;
+    }
+    .topbar .right-menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar .right-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+    .topbar .right-menu a:hover {
+      background: #fff;
+      color: #000;
+    }
+    .topbar .icon {
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .topbar .icon:hover {
+      color: #aaa;
+    }
+
+    /* White sub navbar */
+    .subbar {
+      background: #fff;
+      display: flex;
+      padding: 8px 50px;
+      border-bottom: 1px solid #ddd;
+    }
+    .subbar a {
+      text-decoration: none;
+      color: #777;
+      margin-right: 20px;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .subbar a.active {
+      background: #ddd;
+      color: #000;
+    }
+    .subbar a:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Hero section with Mercedes star pattern */
+    .hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-left: 80px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Mercedes pattern background */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg");
+      background-repeat: repeat;
+      background-size: 80px 80px;
+      opacity: 0.08;
+    }
+
+    /* glowing Mercedes logos */
+    .glow {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg") no-repeat center/contain;
+      filter: drop-shadow(0 0 10px #fff);
+      opacity: 0;
+      animation: glow 4s infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 600px;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ccc;
+      margin-bottom: 30px;
+    }
+    .hero-content .btn {
+      background: #00a0ff;
+      color: #fff;
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 3px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .hero-content .btn:hover {
+      background: #0088dd;
+    }
+
+    /* Section 2 Cars Slider */
+    .cars-section {
+      padding: 80px 60px;
+      background: #111;
+      text-align: center;
+      position: relative;
+    }
+    .cars-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .cars-section .intro {
+      max-width: 900px;
+      margin: 0 auto 50px auto;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    /* Slider container */
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cars-wrapper {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      min-width: 100%;
+    }
+
+    .car-card {
+      background: #1a1a1a;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .car-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .car-card:hover img {
+      transform: scale(1.05);
+    }
+    .car-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+    }
+    .car-info {
+      padding: 18px;
+      text-align: left;
+    }
+    .car-info h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .car-info p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    /* Navigation buttons */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+      z-index: 10;
+    }
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.5);
+    }
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top black bar -->
+  <div class="topbar">
+    <div class="left-menu">
+      <a href="/long/homepage.html">Trang chủ</a>
+      <div class="nav-item">
+        <a>
+          Sản phẩm
+          <span class="dropdown-arrow">▼</span>
+        </a>
+        <div class="dropdown-menu">
+          <a href="/long/Sanpham.html">
+            <div>Mercedes-Benz</div>
+            <span class="dropdown-label">Dòng xe tiêu chuẩn</span>
+          </a>
+          <a href="/long/AMG.html">
+            <div>Mercedes-AMG</div>
+            <span class="dropdown-label">Hiệu suất cao</span>
+          </a>
+          <a href="/long/Maybach.html">
+            <div>Mercedes-Maybach</div>
+            <span class="dropdown-label">Xa hoa tối thượng</span>
+          </a>
+        </div>
+      </div>
+      <a href="/duc/Dichvu.html">Dịch vụ</a>
+      <a href="thuonghieu.html" class="active">Thương hiệu</a>
+      <a href="../uuDai.html">Ưu đãi</a>
+    </div>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes Logo">
+    </div>
+    <div class="right-menu">
+      <a href="https://www.mercedes-benz.com/">Provider/…</a>
+      <span class="icon">🔍</span>
+      <span class="icon">🌐</span>
+    </div>
+  </div>
+
+  <!-- Sub white bar -->
+  <div class="subbar">
+    <a href="https://www.mercedes-benz.com/overview/" target="_blank" class="active">Tổng quan</a>
+    <a href="https://www.mercedes-benz.com/sustainability/" target="_blank">Tính bền vững</a>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Lịch sử và thế giới thương hiệu.</h1>
+      <p>
+        Biểu tượng ngôi sao Mercedes-Benz không chỉ đơn thuần là một thương hiệu.
+        Mercedes-Benz đại diện cho những trải nghiệm đầy cảm xúc qua thiết kế vượt thời gian,
+        công nghệ tiên tiến và sự duy mỹ trong từng chi tiết.
+      </p>
+      <a href="#" class="btn">Tất cả các mẫu xe</a>
+    </div>
+
+    <!-- glowing Mercedes logos -->
+    <div class="glow" style="top:20%; left:40%; animation-delay:0s;"></div>
+    <div class="glow" style="top:50%; left:60%; animation-delay:1s;"></div>
+    <div class="glow" style="top:70%; left:30%; animation-delay:2s;"></div>
+    <div class="glow" style="top:40%; left:80%; animation-delay:1.5s;"></div>
+    <div class="glow" style="top:60%; left:20%; animation-delay:0.8s;"></div>
+  </div>
+
+  <!-- Section 2: Cars Slider -->
+  <section class="cars-section">
+    <h2>Hình ảnh ngôi sao Mercedes: Biểu tượng, huyền thoại và niềm đam mê.</h2>
+    <p class="intro">
+      Ngôi sao ba cánh trên vòng nguyệt quế ra đời vào năm 1925, đánh dấu sự hình thành của thương hiệu Mercedes-Benz.
+      Cùng tìm hiểu những điểm nổi bật nhất – điều lưu lại dấu ấn huyền thoại của thương hiệu này cho đến ngày nay.
+    </p>
+
+    <div class="slider-container">
+      <button class="nav-btn prev">&#10094;</button>
+      <div class="cars-wrapper">
+        
+        <!-- Slide 1 -->
+        <div class="cars-grid">
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-benz-300-sl-gullwing-red.jpg/1740017443571.jpg?im=Crop,rect=(528,0,8448,6336);Resize=(512,384)" alt="Mercedes EQS">
+            <div class="car-info">
+              <h3>1954 | Cửa mở kiểu cánh chim của Mercedes-Benz 300 SL "Gullwing"</h3>
+              <p>Bắt nguồn từ môn đua xe thể thao: Năm 1952, Mercedes-Benz đánh dấu cho sự thành công vang dội trên toàn cầu với dòng xe đua 300 SL (W194). “SL” – hai chữ viết tắt của cụm từ “super light” (siêu nhẹ). Từ năm 1954, dòng SL huyền thoại đã được đưa lên dây chuyền sản xuất hàng loạt, khởi đầu cho chiếc 300 SL huyền thoại với "cửa mở kiểu cánh chim". Không ngừng mê hoặc: Mỗi thế hệ xe kế nhiệm đều phát huy truyền thống độc đáo.</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-benz-pullman.jpg/1740017535719.jpg?im=Crop,rect=(22,299,1040,781);Resize=(512,384)" alt="Mercedes G-Class">
+            <div class="car-info">
+              <h3>1963 | Mercedes-Benz 600 "Grand Mercedes"</h3>
+              <p>Màn ra mắt chiếc xe 600 tại triển lãm IAA Frankfurt vào tháng 9 năm 1963 đem đến một trải nghiệm vô cùng chân thực. Mang trong mình thiết kế của một chiếc xe đại diện độc quyền đáp ứng mọi yêu cầu cao nhất, mẫu xe cao cấp nhất của hãng được trang bị sẵn các tính năng kỹ thuật độc đáo và hiện đại nhất lúc bấy giờ.</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-strich-acht.jpg/1740017525516.jpg?im=Crop,rect=(216,0,3323,2498);Resize=(512,385)" alt="Mercedes S-Class">
+            <div class="car-info">
+              <h3>1968 | Mercedes-Benz “Stroke 8”</h3>
+              <p>Số sêri model W 115 bao gồm hai mẫu xe trang bị động cơ bốn xi lanh là 200 D đến 220, trong khi hai mẫu sử dụng động cơ sáu xi lành là 230 và 250 được xếp vào số sêri model W 114. Theo cách gọi tại địa phương, các mẫu xe thuộc “Thế hệ mới” sau khi ra mắt vào năm 1968 vẫn mang tên gọi là "Loại Stroke 8".</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-s-class-w-116.jpg/1740017521513.jpg?im=Crop,rect=(268,138,835,627);Resize=(512,384)" alt="Mercedes AMG GT">
+            <div class="car-info">
+              <h3>1972 | Mercedes-Benz S-Class Số sêri model 116</h3>
+              <p>Một thế hệ xe hạng sang được phát triển hoàn toàn mới lần đầu ra mắt công chúng vào tháng 9 năm 1972. Dòng xe hạng sang đầu tiên chính thức ra mắt với tên gọi “Mercedes-Benz S-Class” - số sêri model nội bộ là W116 - đã thay thế dòng xe 108/109 và bao gồm các mẫu xe như 280 S, 280 SE và 350 SE.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="cars-grid">
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-s-class-w-116.jpg/1740017521513.jpg?im=Crop,rect=(268,138,835,627);Resize=(512,384)" alt="">
+            <div class="car-info">
+              <h3>1972 | Mercedes-Benz S-Class Số sêri model 116</h3>
+              <p>Một thế hệ xe hạng sang được phát triển hoàn toàn mới lần đầu ra mắt công chúng vào tháng 9 năm 1972. Dòng xe hạng sang đầu tiên chính thức ra mắt với tên gọi “Mercedes-Benz S-Class” - số sêri model nội bộ là W116 - đã thay thế dòng xe 108/109 và bao gồm các mẫu xe như 280 S, 280 SE và 350 SE.</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-s-123-e-class-estate.jpeg/1740017575232.jpg?im=Crop,rect=(106,0,2268,1701);Resize=(512,384)" alt="">
+            <div class="car-info">
+              <h3>1977 | Mercedes-Benz model 123 Wagon</h3>
+              <p>Tháng 1 năm 1976, những khách hàng phải chờ đợi gần một năm để mua xe vì cung không đủ cầu đã vô cùng kinh ngạc với thế hệ xe hạng trung mới (W123) với sự da dạng nó mang lại. Sau khi chiếc xe Saloon ra mắt vào năm 1977 là mẫu xe Coupé, một thiết kế xe Saloon với chiều dài cơ sở lớn và cũng chiếc xe đầu tiên được sản xuất tại nhà máy.</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-g-class-1979.jpg/1740017575376.jpg?im=Crop,rect=(189,590,2482,1869);Resize=(512,386)" alt="">
+            <div class="car-info">
+              <h3>1979 | Mercedes-Benz G-Class</h3>
+              <p>Vào tháng 2 năm 1979, mẫu xe G-Class chính thức ra mắt, đánh dấu sự tham gia của hãng vào một phân khúc xe mới. Không chỉ sở hữu chất táo bạo mạnh mẽ của thế hệ xe địa hình, G-Class mang tính đa dụng khi có thể được sử dụng trong những môi trường thành thị khác nhau.</p>
+            </div>
+          </div>
+          <div class="car-card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-benz-190-e.jpg/1740017521338.jpg?im=Crop,rect=(0,159,2939,2204);Resize=(512,384)" alt="">
+            <div class="car-info">
+              <h3>1982 | Mercedes-Benz 190 E</h3>
+              <p>Sự kiện ra mắt xe Saloon nhỏ gọn với mẫu 190 và 190 E vào ngày 8 tháng 8 năm 1982 đã thu hút rất nhiều sự chú ý của công chúng và báo chí chuyên ngành. Cả hai mẫu xe này ra đời không phải để thay thế các mẫu xe trước đó, mà là chính thức ra mắt dòng xe chủ đạo thứ ba trong dòng sản phẩm xe con truyền thống của Mercedes-Benz. Dòng xe mới có nét đặc trưng với kích thước nhỏ gọn, trọng lượng nhẹ và tiết kiệm nhiên liệu hơn mà vẫn đảm bảo các đặc tính lái xe và độ an toàn vốn là đặc trưng thương hiệu Mercedes-Benz.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="nav-btn next">&#10095;</button>
+    </div>
+  </section>
+
+  <script>
+    const wrapper = document.querySelector(".cars-wrapper");
+    const nextBtn = document.querySelector(".next");
+    const prevBtn = document.querySelector(".prev");
+
+    let index = 0;
+    const totalSlides = document.querySelectorAll(".cars-grid").length;
+
+    nextBtn.addEventListener("click", () => {
+      if (index < totalSlides - 1) {
+        index++;
+        wrapper.style.transform = `translateX(-${index * 100}%)`;
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (index > 0) {
+        index--;
+        wrapper.style.transform = `translateX(-${index * 100}%)`;
+      }
+    });
+  </script>
+
+<!-- Section: Lịch sử ô tô -->
+<section class="cars-section">
+    <h2>Lịch sử ô tô: Cải tiến & Điểm nổi bật.</h2>
+    <p class="intro">
+        Các chuyên gia thành công đầy hứa hẹn đã bắt đầu từ năm 1886 với những phát minh của Carl Benz và Gottlieb Daimler.
+        Công cuộc chế tạo động cơ trên đất liền, trên mặt nước và trên không của tiến trình công nghệ không ngừng.
+        Sự chiếc ô tô đầu tiên trên thế giới ra đời, và sự phát minh kế tiếp đã tạo nền tảng cho hành trình lịch sử phát triển ô tô của hãng.
+        Cùng nhìn qua các cột mốc quan trọng của Mercedes-Benz chúng tôi.
+    </p>
+
+    <div class="slider-container">
+        <button class="nav-btn prev">&#10094;</button>
+        <div class="cars-wrapper">
+            <!-- Slide 1 -->
+            <div class="cars-grid">
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/1886-benz-patent-motor-car.jpg/1740017525606.jpg?im=Crop,rect=(0,18,3644,2733);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>1886 | Xe Benz Patent Motorwagen</h3>
+                        <p>Chiếc xe Benz Patent Motorwagen là mẫu xe đầu tiên xuất hiện trên thế giới. Chiếc xe này do Carl Benz thiết kế vào năm 1885 và đăng ký bằng sáng chế vào ngày 29 tháng 1 năm 1886 với tên gọi "Xe động cơ đốt trong". Bằng sáng chế số 37435 do Văn phòng Sáng chế Hoàng gia ở Berlin cấp chính là giấy chứng nhận khai sinh của xe ô tô đầu tiên.</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-35-ps-1901.jpg/1740017521700.jpg?im=Crop,rect=(0,0,3224,2423);Resize=(512,385)" alt="">
+                    <div class="car-info">
+                        <h3>1900 | Mercedes 35 PS</h3>
+                        <p>Năm 1900, dựa trên sáng kiến của Emil Jellinek, công ty Daimler-Motoren-Gesellschaft đã phát triển một chiếc xe khác hoàn toàn so với nguyên tắc chế tạo xe ngựa được áp dụng trước đó. Emil Jellinek đã gợi ý việc phát triển một chiếc xe hoàn toàn mới với động cơ nhẹ, mạnh mẽ, chiều dài cơ sở lớn hơn và trọng tâm thấp hơn. Mẫu xe mới sáng chế đầu tiên được gọi là "Mercedes", đặt theo tên con gái 10 tuổi của Jellinek.</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-fintail-crumple-zone.jpeg/1740017521627.jpg?im=Crop,rect=(0,202,1792,1344);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>1959 | Thân xe an toàn với vùng biến dạng khung xe: Mercedes-Benz "Fintail" (W111)</h3>
+                        <p>Trong lịch sử ngành công nghiệpô tô, Mercedes-Benz vốn nổi tiếng về việc chú trọng tới tính an toàn – cả bị động lẫn chủ động – của xe hơi và ngược dòng thời gian, Mercedes chính là hãng xe đầu tiên tung ra thị trường mẫu xe có cấu trúc thân với ca-bin vững chắc để bảo vệ hành khách và những vùng có thể biến dạng ở mũi xe và đuôi xe với chức năng giảm xung lực khi va chạm. Cấu trúc này chính là phát minh của kỹ sư người Hungary, ông Barenyi Bela, người vốn được tôn vinh là “cha đẻ của an toàn bị động trên xe hơi”. Cấu trúc này được áp dụng lần đầu lên mẫu xe Saloon cao cấp model 111 mang tên gọi là "Fintail".</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/abs-anti-lock%20braking%20system.jpeg/1740017521728.jpg?im=Crop,rect=(0,81,1778,1335);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>1978 | Hệ thống chống bó cứng phanh ABS trong dòng xe con tiêu chuẩn: Mercedes-Benz S-Class (model 116)</h3>
+                        <p>Giấc mơ của các kỹ sư trở thành hiện thực vào năm 1978: Mercedes-Benz giới thiệu hệ thống chống bó cứng phanh ABS trong dòng xe S-Class model 116. Ngay cả khi phanh hết cỡ, xe vẫn có khả năng cơ động và né tránh các vị trí nguy hiểm. Các cảm biến ABS tạo tiền đề phát triển các hệ thống hỗ trợ khác trong thời gian sau này.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 (dự phòng thêm) -->
+            <div class="cars-grid">
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/s-class-airbag-1981-crash-test-mercedes-benz.jpeg/1740017525497.jpg?im=Crop,rect=(265,0,2155,1620);Resize=(512,385)" alt="">
+                    <div class="car-info">
+                        <h3>1981 | Túi khí trong dòng xe con tiêu chuẩn: Mercedes-Benz S-Class (model 126)</h3>
+                        <p>Mercedes-Benz lần đầu mang đến cho thế giới công nghệ về sau sẽ đóng vai trò cực kỳ quan trọng trong việc bảo vệ tính mạng người ngồi trên xe – Đó chính là túi khí và dây an toàn có chức năng tự động căng đai lần đầu được trang bị trên chiếc Mercedes-Benz S-Class (W126) ra mắt vào năm 1981. Chỉ trong vài phần trăm giây khi xảy ra va chạm, túi khí sẽ bung ra từ tay lái và tạo thành một đệm chắn giữa người lái và vùng va chạm. Trang bị này sẽ hỗ trợ cho phần dây đai an toàn. Ngày nay, vô số túi khí được bố trí ở nhiều vị trí trên chiếc xe.</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/pre-safe-mercedes-benz.jpeg/1740017533361.jpg?im=Crop,rect=(197,0,3149,2362);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>2002 | Hệ thống bảo vệ hành khách PRE-SAFE: Mercedes-Benz S-Class (model 220)</h3>
+                        <p>PRE-SAFE® là một cột mốc khác trong công cuộc phát triển hệ thống an toàn của Mercedes-Benz. Nếu các cảm biến phát hiện va chạm không thể tránh khỏi, hệ thống này sẽ chuẩn bị sẵn sàng cho tình huống đó. Xe sẽ đóng chặt cửa sổ trời và cửa sổ bên, dựng thẳng lưng ghế và thắt chặt dây đai an toàn ở ghế trước để đề phòng. Quá trình này sẽ tăng tính an toàn cho hành khách.</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-s-class-intelligent-drive.jpeg/1740017710931.jpg?im=Crop,rect=(373,0,5973,4480);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>2013 | Mercedes-Benz Intelligent Drive</h3>
+                        <p>Kể từ năm 2013, Mercedes-Benz Intelligent Drive tích hợp vô số hệ thống hỗ trợ người lái. Nhờ kết nối thông minh của camera, cảm biến và bộ điều khiển, chiếc xe trở thành một “người đồng hành thông thái”. Các hệ thống hỗ trợ và kết nối mạng ngày càng phát triển đã tạo nên bước đột phá và là một cột mốc trên hành trình đạt đến cấp độ không người lái SAE-Level 5 và không gây tai nạn.</p>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/history-mercedes-eq-electric-mobility.jpeg/1740017521462.jpg?im=Crop,rect=(418,0,5739,4304);Resize=(512,384)" alt="">
+                    <div class="car-info">
+                        <h3>2021 | Xe Saloon điện hạng sang đầu tiên của Mercedes-Benz: EQS</h3>
+                        <p>EQS là chiếc xe Saloon hạng sang chạy hoàn toàn bằng điện đầu tiên của Mercedes-Benz và là mẫu xe đầu tiên được phát triển dựa trên kiến trúc mô-đun dành cho xe điện hạng sang và cao cấp. Màn hình rộng MBUX Hyperscreen với giao diện người dùng độ phân giải cao trải dài hết chiều rộng của bảng điều khiển trên táp-lô đã tạo hiệu ứng truyền thông đầy khả quan trong sự kiện ra mắt toàn cầu năm 2021.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="nav-btn next">&#10095;</button>
+    </div>
+</section>
+
+<script>
+    const wrappers2 = document.querySelectorAll(".cars-section .cars-wrapper");
+    wrappers2.forEach(wrapper => {
+        let index = 0;
+        const slides = wrapper.querySelectorAll(".cars-grid");
+        const prev = wrapper.parentElement.querySelector(".prev");
+        const next = wrapper.parentElement.querySelector(".next");
+
+        next.addEventListener("click", () => {
+            if (index < slides.length - 1) {
+                index++;
+                wrapper.style.transform = `translateX(-${index * 100}%)`;
+            }
+        });
+
+        prev.addEventListener("click", () => {
+            if (index > 0) {
+                index--;
+                wrapper.style.transform = `translateX(-${index * 100}%)`;
+            }
+        });
+    });
+</script>
+
+<!-- Section: Bảo tàng Mercedes-Benz -->
+<section class="museum-section">
+    <div class="museum-content">
+        <p class="intro">Tìm hiểu lịch sử</p>
+        <h2>Bảo tàng Mercedes-Benz tại Stuttgart.</h2>
+        <p>
+            Chín tầng lầu với tổng diện tích 16.500 m² là nơi trưng bày các mẫu xe tuyệt đỉnh cùng hơn 1500 vật phẩm.
+            Cùng khám phá lịch sử dường dài về ô tô kể từ 1886 – Từ chiếc xe đầu tiên được cấp bằng sáng chế trên thế giới
+            cho đến chiếc xe chạy bằng nhiên liệu hydro trong thế kỷ này.
+        </p>
+        <a href="https://www.mercedes-benz.com/en/classic/museum/" target="_blank" class="museum-btn">
+            Bảo tàng Mercedes-Benz.
+        </a>
+    </div>
+
+    <div class="museum-image">
+        <img src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/the-brand/new/mercedes-benz-museum.png/1740039410047.jpg?im=Crop,rect=(383,0,767,767);Resize=(1680,1680)">
+    </div>
+</section>
+
+<style>
+    .museum-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 80px 60px;
+        background: #f8f8f8;
+        color: #333;
+        gap: 40px;
+    }
+
+    .museum-content {
+        flex: 1;
+    }
+
+    .museum-content .intro {
+        font-size: 16px;
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+    .museum-content h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .museum-content p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        color: #555;
+    }
+
+    .museum-btn {
+        display: inline-block;
+        padding: 12px 22px;
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .museum-btn:hover {
+        background: #444;
+    }
+
+    .museum-image {
+        flex: 1;
+        text-align: right;
+    }
+
+    .museum-image img {
+        max-width: 100%;
+        border-radius: 8px;
+        transition: transform 0.4s ease;
+    }
+
+    .museum-image img:hover {
+        transform: scale(1.05);
+    }
+</style>
+
+<!-- Section: Thế giới Mercedes-Benz -->
+<section class="world-section">
+    <h2>Thế giới Mercedes-Benz.</h2>
+    <p>
+        Ngoài Mercedes-Benz, thương hiệu ô tô sang trọng có giá trị nhất trên thế giới
+        (nguồn: Nghiên cứu Interbrand, 03.11.2022), Mercedes-AMG và Mercedes-Maybach
+        cũng nằm trong danh mục thương hiệu.
+        Mercedes-Benz Classic tích hợp kiến thức và dịch vụ của Mercedes-Benz trong
+        mọi khía cạnh cho những mẫu xe mang biểu tượng ngôi sao ba cánh.
+    </p>
+
+    <div class="world-cards">
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-amg-brand-history.jpeg/1740017521687.jpg?im=Crop,rect=(499,298,2210,1659);Resize=(512,384)" alt="Mercedes-AMG">
+            <h3>Mercedes-AMG – Chinh phục đỉnh cao hiệu suất</h3>
+            <p>
+                Dòng mẫu của chúng tôi, Mercedes-AMG, là những cỗ máy tốc độ chinh phục đường đua F1,
+                là những âm thanh động cơ rền vang, và là những mẫu xe thể thao nên khát khao sở hữu.
+                Hiệu suất ô tô cho những đường đua. Chào mừng bạn vào thế giới của những dòng xe hiệu suất cao.
+            </p>
+            <a href="https://www.mercedes-amg.com/" target="_blank" class="card-btn">Trải nghiệm Mercedes-AMG</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-benz-maybach-brand.jpg/1740017688787.jpg?im=Crop,rect=(0,1,1024,768);Resize=(512,384)">
+            <h3>Mercedes-Maybach</h3>
+            <p>
+                Mercedes-Maybach kết hợp sức mạnh sáng tạo của Mercedes-Benz với vẻ sang trọng của Maybach.
+                Đó là đẳng cấp vượt thời gian và giữa chi tiết thiết kế truyền thống và công nghệ kỹ thuật số
+                tân tiến – mang đến sức hút của một tuyệt tác vượt thời gian.
+            </p>
+            <a href="https://www.mercedes-benz.com/en/vehicles/passenger-cars/mercedes-maybach/" target="_blank" class="card-btn">Trải nghiệm Mercedes-Maybach</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="https://www.mercedes-benz.com.vn/content/dam/hq/passengercars/brand/about-us/mercedes-benz-300-sl-roadster.jpg/1740017532640.jpg?im=Crop,rect=(0,258,1077,809);Resize=(512,385)" alt="Mercedes-Benz Classic">
+            <h3>Mercedes-Benz Classic</h3>
+            <p>
+                Tìm hiểu các cột mốc của thương hiệu Mercedes-Benz, và khám phá góc nhìn sâu sắc về lịch sử
+                của nhà phát minh xe ô tô vĩ đại.
+            </p>
+            <a href="https://www.mercedes-benz.com/en/classic/" target="_blank" class="card-btn">Về Mercedes-Benz Classic</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .world-section {
+        padding: 60px;
+        background: #fff;
+        color: #333;
+        text-align: center;
+    }
+
+    .world-section h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .world-section p {
+        max-width: 800px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+        color: #555;
+    }
+
+    .world-cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: #f8f8f8;
+        border-radius: 8px;
+        padding: 20px;
+        width: 300px;
+        text-align: left;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+        width: 100%;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+        color: #000;
+    }
+
+    .card p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+        color: #444;
+    }
+
+    .card-btn {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .card-btn:hover {
+        background: #444;
+        transform: scale(1.05);
+    }
+</style>
+
+<!-- Chat Widget -->
+<div class="chat-widget">
+    <!-- Avatar -->
+    <div class="chat-avatar" onclick="toggleChat()">
+        <img src="https://i.pravatar.cc/100?img=12" alt="Nhân viên">
+    </div>
+
+    <!-- Chat Box -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <span>Xin chào, bạn cần giúp gì?</span>
+            <button class="close-btn" onclick="toggleChat()">˅</button>
+        </div>
+        <p class="chat-intro">
+            Vui lòng chọn kênh liên lạc bạn mong muốn nhận tư vấn từ chúng tôi.
+        </p>
+        <ul class="chat-options">
+            <li>💬 Trò chuyện trực tuyến</li>
+            <li>📩 Yêu cầu chung</li>
+            <li>🚗 Đăng ký lái thử xe</li>
+            <li>🏢 Nhà phân phối chính hãng</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    /* Vị trí widget */
+    .chat-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Avatar */
+    .chat-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #fff;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    .chat-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .chat-avatar:hover {
+        transform: scale(1.1);
+    }
+
+    /* Chat Box */
+    .chat-box {
+        display: none;
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 300px;
+        background: #1e1e1e; /* nền tối */
+        color: #fff; /* chữ trắng */
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        padding: 15px;
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* Header */
+    .chat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    /* Intro */
+    .chat-intro {
+        font-size: 14px;
+        color: #bbb;
+        margin-bottom: 15px;
+    }
+
+    /* Options */
+    .chat-options {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .chat-options li {
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .chat-options li:hover {
+        background: #333;
+    }
+
+    /* Hiệu ứng */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-section">
+                <h4>Mẫu xe</h4>
+                <ul>
+                    <li><a href="#">Sedans</a></li>
+                    <li><a href="#">SUV</a></li>
+                    <li><a href="#">Xe điện EQS</a></li>
+                    <li><a href="#">Mercedes-AMG</a></li>
+                    <li><a href="#">Mercedes-Maybach</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Mua xe</h4>
+                <ul>
+                    <li><a href="#">Tìm xe có sẵn</a></li>
+                    <li><a href="#">Thiết kế cấu hình</a></li>
+                    <li><a href="#">Đăng ký lái thử</a></li>
+                    <li><a href="#">Tài chính</a></li>
+                    <li><a href="#">Bảo hiểm</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Dịch vụ</h4>
+                <ul>
+                    <li><a href="#">Bảo dưỡng</a></li>
+                    <li><a href="#">Phụ tùng chính hãng</a></li>
+                    <li><a href="#">Mercedes me</a></li>
+                    <li><a href="#">Hỗ trợ 24/7</a></li>
+                    <li><a href="#">Bảo hành</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Thương hiệu</h4>
+                <ul>
+                    <li><a href="#">Về Mercedes-Benz</a></li>
+                    <li><a href="#">Tính bền vững</a></li>
+                    <li><a href="#">An toàn</a></li>
+                    <li><a href="#">Đổi mới</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Liên hệ</h4>
+                <ul>
+                    <li><a href="#">Tìm đại lý</a></li>
+                    <li><a href="#">Hỗ trợ khách hàng</a></li>
+                    <li><a href="#">Hotline: 1800 6677</a></li>
+                    <li><a href="#">Email hỗ trợ</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-logo">
+                <img src="https://assets.oneweb.mercedes-benz.com/plugin/hp-assets/latest/images/brands/mercedes-benz/logo.svg" alt="Mercedes-Benz">
+            </div>
+            <div class="footer-links">
+                <a href="#">Điều khoản sử dụng</a>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Cookie</a>
+                <a href="#">Liên hệ</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">YouTube</a>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>&copy; 2024 Mercedes-Benz Vietnam. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleChat() {
+        const chatBox = document.getElementById("chatBox");
+        chatBox.style.display = (chatBox.style.display === "block") ? "none" : "block";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ưu Đãi | Mercedes-Benz Việt Nam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Custom CSS for Mercedes-Benz Official Offers Page */
+
+/* ==================================== */
+/* Cài đặt chung và Font chữ (Typography) */
+/* ==================================== */
+body {
+    background-color: #fff;
+    color: #1c1c1c;
+    line-height: 1.6;
+}
+
+/* Font Serif cho tiêu đề lớn (Đặc trưng của MB) */
+h1, h2 {
+    font-weight: 400; /* Font nhẹ nhàng, thanh lịch */
+}
+
+/* Màu chủ đạo (CTA) */
+:root {
+    --color-primary-dark: #000;
+    --color-cta: #007bff; /* Xanh dương sáng, màu nút Bootstrap mặc định */
+}
+
+/* ==================================== */
+/* Header */
+/* ==================================== */
+.header-top {
+    background-color: var(--color-primary-dark);
+    height: 60px;
+}
+.header-nav {
+    display: flex;
+    align-items: center;
+}
+.header-nav .nav-link {
+    color: #fff;
+    font-size: 15px;
+    margin: 0 10px;
+    opacity: 0.8;
+}
+.header-nav .nav-link:hover {
+    color: #fff;
+    opacity: 1;
+}
+
+/* Dropdown Menu */
+.nav-item {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-item > a {
+    color: #fff;
+    font-size: 15px;
+    margin: 0 10px;
+    opacity: 0.8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-item > a:hover {
+    color: #fff;
+    opacity: 1;
+}
+
+.nav-item > a .dropdown-arrow {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.nav-item:hover > a .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 0;
+    background: white;
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 12px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0;
+    opacity: 1;
+}
+
+.dropdown-menu a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #333;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(0, 0, 0, 0.05);
+    padding-left: 25px;
+}
+
+.dropdown-menu a:hover::before {
+    transform: scaleY(1);
+}
+
+.dropdown-menu a div {
+    font-weight: 600;
+    color: #000;
+}
+
+.dropdown-menu .dropdown-label {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+    font-weight: normal;
+}
+.header-utilities a {
+    color: #fff;
+    margin-left: 15px;
+}
+.logo-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 15px;
+}
+
+/* ==================================== */
+/* Hero Section - Ưu đãi hiện có */
+/* ==================================== */
+.hero-dark {
+    background-color: var(--color-primary-dark);
+    height: 70vh;
+    min-height: 500px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    /* Ảnh ưu đãi nằm dưới lớp chữ */
+    background-image: url('https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/services/offers/offer.jpg/1740039534484.jpg?im=Crop,rect=(758,0,1213,1213);Resize=(828,828)');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.hero-dark h1 {
+    font-size: 4.5rem;
+    font-weight: 300;
+}
+.hero-dark-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Mã hóa pattern từ ảnh (dùng placeholder thay thế) */
+    background: url('https://via.placeholder.com/1920x1080/000000/333333?text=Subtle+Star+Pattern') center center/cover no-repeat;
+    opacity: 0.4;
+}
+
+/* ==================================== */
+/* Offer Sections (Text/Image Blocks) */
+/* ==================================== */
+.offer-block {
+    padding: 60px 0;
+    border-bottom: 1px solid #eee;
+}
+.offer-block h2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.offer-content {
+    padding-right: 40px;
+}
+.offer-image-container {
+    padding-left: 40px;
+}
+.offer-block img, .offer-block video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.list-unstyled li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 8px;
+}
+.list-unstyled li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-cta);
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Nút CTA theo phong cách MB (màu xanh dương đậm) */
+.btn-mb {
+    background-color: var(--color-cta);
+    border-color: var(--color-cta);
+    color: #fff;
+    padding: 10px 30px;
+    font-weight: 600;
+    text-transform: capitalize;
+    border-radius: 0;
+}
+.btn-mb:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    color: #fff;
+}
+
+/* ==================================== */
+/* Utility Boxes */
+/* ==================================== */
+.utility-box {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid #ccc;
+    height: 100%;
+}
+.utility-box h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.utility-box p {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+/* ==================================== */
+/* Footer */
+/* ==================================== */
+.footer-main {
+    background-color: var(--color-primary-dark);
+    color: #fff;
+    padding-top: 50px;
+}
+.footer-main h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.footer-main .nav-link {
+    color: #ccc;
+    padding: 5px 0;
+    font-size: 0.9rem;
+}
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding: 20px 0;
+}
+.footer-bottom a {
+    color: #ccc;
+    font-size: 0.85rem;
+    margin-right: 15px;
+}
+.footer-bottom i {
+    font-size: 1.3rem;
+    margin-left: 15px;
+    color: #fff;
+}
+    </style>
+</head>
+<body>
+
+    <header class="header-top fixed-top">
+        <div class="container-fluid d-flex justify-content-between align-items-center h-100 px-5">
+            <nav class="header-nav d-none d-lg-block">
+                <a href="/long/homepage.html" class="nav-link d-inline-block">Trang chủ</a>
+                <div class="nav-item d-inline-block">
+                    <a class="nav-link">
+                        Các sản phẩm
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="/long/Sanpham.html">
+                            <div>Mercedes-Benz</div>
+                            <span class="dropdown-label">Dòng xe tiêu chuẩn</span>
+                        </a>
+                        <a href="/long/AMG.html">
+                            <div>Mercedes-AMG</div>
+                            <span class="dropdown-label">Hiệu suất cao</span>
+                        </a>
+                        <a href="/long/Maybach.html">
+                            <div>Mercedes-Maybach</div>
+                            <span class="dropdown-label">Xa hoa tối thượng</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="/duc/Dichvu.html" class="nav-link d-inline-block">Dịch vụ</a>
+                <a href="/danh/thuonghieu.html" class="nav-link d-inline-block">Thương hiệu</a>
+                <a href="/uuDai.html" class="nav-link d-inline-block">Ưu đãi</a>
+
+            </nav>
+            <div class="logo-center">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="https://assets.oneweb.mercedes-benz.com/plugin/hp-assets/latest/images/brands/mercedes-benz/logo.svg" style="fill:#fff; display: block; margin: auto;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1.096 11.233c.094.015.201.037.291.037.106 0 .211-.027.31-.059l5.051-1.638-5.323-5.323.003.003-.23.18c-.017-.008-.035-.015-.053-.02l-1.464-.374c-1.378-.352-2.825-.352-4.204 0L7.14 7.632l.003-.003-5.323 5.323 5.051 1.638c.099.032.204.059.31.059.09 0 .197-.022.291-.037L12 11.536l1.096 1.697zm-1.096 1.947l-1.096-1.697c-.094-.015-.201-.037-.291-.037-.106 0-.211.027-.31.059L5.275 14.502l5.323 5.323-.003-.003.23-.18c.017.008.035.015.053.02l1.464.374c1.378.352 2.825.352 4.204 0l1.464-.374c.018-.005.036-.012.053-.02l.23.18-.003-.003-5.323-5.323-1.096-1.697z"/></svg>
+            </div>
+            <div class="header-utilities">
+                <a href="#"><i class="fas fa-globe"></i></a>
+                <a href="#"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero-dark d-flex align-items-center">
+        <div class="hero-dark-pattern"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <h1 class="mb-3">Ưu đãi hiện có</h1>
+            <p class="lead" style="font-weight: 300;">Khám phá các ưu đãi mua và khuyến mãi hiện tại của Mercedes-Benz.</p>
+        </div>
+    </section>
+
+    <section class="offer-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 offer-content">
+                    <p class="text-primary fw-bold">Dịch vụ</p>
+                    <h2>Đặc quyền dịch vụ. Thiết kế cho riêng bạn.</h2>
+                    <p>Không ai hiểu chiếc xe Mercedes-Benz của bạn hơn những người tạo ra nó - và không có sự kết hợp nào hoàn hảo hơn những đặc quyền được thiết kế riêng cho bạn.</p>
+                    <ul class="list-unstyled">
+                        <li>Kiểm tra số khung (VIN) và khám phá ngay chương trình ưu đãi đặc biệt dành riêng cho chủ xe Mercedes-Benz Việt Nam.</li>
+                    </ul>
+                    <a href="#" class="btn btn-mb mt-3">Khám phá ngay</a>
+                </div>
+                <div class="col-lg-6 offer-image-container">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/service/offers/offer_herobanner.jpg/1744716703445.jpg?im=Crop,rect=(820,4,1146,1148);Resize=(1023,1025)" class="img-fluid" alt="Đặc quyền dịch vụ">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-block bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-1 offer-image-container">
+                    <video controls style="width:100%;height:auto;max-height:450px;background:#000;">
+                        <source src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/campaigns/services/loyalty-campaign/Mec_15s_v1_1x1.mp4" type="video/mp4">
+                        Trình duyệt của bạn không hỗ trợ video.
+                    </video>
+                </div>
+                <div class="col-lg-6 order-lg-2 offer-content">
+
+                    <p class="text-primary fw-bold">Chương trình Khách hàng thân thiết</p>
+                    <h2>Nối dài ưu đãi cùng hành trình lăn bánh.</h2>
+                    <p>Không ngừng nỗ lực trên hành trình đem tới cảm giác an tâm và nâng tầm trải nghiệm, Mercedes-Benz Việt Nam mang đến chương trình Khách hàng thân thiết với ưu đãi lên đến 30% đối với chủ xe trên 4 năm...</p>
+                    <ul class="list-unstyled">
+                        <li>Ưu đãi khởi đầu từ 10%, tăng dần theo từng cột mốc lăn bánh đến 30%.</li>
+                        <li>Chiết khấu đến 30% cho tất cả các phụ tùng chính hãng với chi tiêu cao trên 100 triệu đồng.</li>
+                    </ul>
+                    <a href="#" class="btn btn-mb mt-3">Tìm hiểu thêm</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 offer-content">
+                    <h2>Lốp xe chuyên dụng Mercedes-Benz. Sự kết hợp hoàn hảo.</h2>
+                    <p>Khi thay lốp Mercedes-Benz tại Xưởng dịch vụ ủy quyền Mercedes-Benz Việt Nam sẽ được nhận khuyến mại với chi tiết:</p>
+                    <ul class="list-unstyled">
+                        <li>2 lốp: Miễn phí chi phí công thay lốp.</li>
+                        <li>4 lốp: Miễn phí chi phí công thay lốp + Tặng 1 lốp cùng thông số khi lốp đã thay trong thời gian chương trình bị cán đinh, lốp...</li>
+                        <li>Hơn thế nữa, nhận ngay quà tặng từ Pirelli và ưu đãi 20% khi mua bộ mâm lốp chính hãng.</li>
+                    </ul>
+                    <a href="#" class="btn btn-mb mt-3">Đặt lịch hẹn với Xưởng dịch vụ ủy quyền</a>
+                </div>
+                <div class="col-lg-6 offer-image-container">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/services/offers/MBTyres_OW.jpg/1740039540216.jpg?im=Crop,rect=(0,0,1000,1000);Resize=(1439,1439)" class="img-fluid" alt="Lốp xe">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-block bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-1 offer-image-container">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/services/offers/mbi-gen-vn.png/1754538414459.jpg?im=Crop,rect=(0,0,1680,1680);Resize=(1439,1439)" class="img-fluid" alt="Bảo hiểm">
+                </div>
+                <div class="col-lg-6 order-lg-2 offer-content">
+                    <p class="text-primary fw-bold">Chương trình trả góp lãi suất 0% đối với Sản phẩm MBI</p>
+                    <h2>Bảo hiểm xứng tầm. Vững tâm tiến bước.</h2>
+                    <p>Mercedes-Benz Việt Nam hợp tác cùng Liberty và Bảo Việt mang đến chương trình ưu đãi trả góp 0% lãi suất khi lựa chọn gói bảo hiểm ô tô Mercedes-Benz (MBI) - giải pháp bảo vệ toàn diện dành riêng cho bạn và chiếc xe Mercedes-Benz của mình, để mỗi hành trình lăn bánh luôn là bước tiến vững tâm.</p>
+                    <a href="#" class="btn btn-mb mt-3">Tìm hiểu thêm</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="offer-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 offer-content">
+                    <p class="text-primary fw-bold">Mercedes-Benz Service Camp</p>
+                    <h2>Không còn khoảng cách. Mang dịch vụ đẳng cấp đến ngay bên bạn.</h2>
+                    <p>Dịch vụ lưu động Mercedes-Benz là chương trình thương niên và đã có thâm niên trên 10 năm, được lặp ra với mong muốn mang bảo dưỡng chính hãng đến các tỉnh thành nơi chưa có Xưởng dịch vụ Mercedes-Benz. Khoảng cách không còn là vấn đề, Mercedes-Benz sẽ luôn bên cạnh bạn, dù bạn ở đâu.</p>
+                    <a href="#" class="btn btn-mb mt-3">Tìm hiểu thêm</a>
+                </div>
+                <div class="col-lg-6 offer-image-container">
+                    <img src="https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/services/offers/Offer-SC.jpg/1740039456896.jpg?im=Crop,rect=(0,0,1884,1884);Resize=(1439,1439)" class="img-fluid" alt="Service Camp">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="utility-box">
+                    <i class="fas fa-wrench fa-2x mb-2 text-primary"></i>
+                    <h3>Tổng đài</h3>
+                    <p class="fw-bold">1800 400 110</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="utility-box">
+                    <i class="fas fa-search-location fa-2x mb-2 text-primary"></i>
+                    <h3>Tư vấn kỹ thuật</h3>
+                    <p>Tìm kiếm Xưởng dịch vụ ủy quyền</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="utility-box">
+                    <i class="far fa-calendar-alt fa-2x mb-2 text-primary"></i>
+                    <h3>Đặt hẹn dịch vụ</h3>
+                    <p>Đặt trước dịch vụ trực tuyến tại đây</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-main">
+        <div class="container">
+            <div class="row pb-5">
+                <div class="col-6 col-md-3">
+                    <h5 class="text-uppercase">Các dòng xe</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">Xe thuần điện EQ</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Sedan</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">SUV</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Cabriolet và Roadster</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Mercedes-AMG</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Mercedes-Maybach</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Xe đa dụng</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h5 class="text-uppercase">Mua xe</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">Ưu đãi mới nhất</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Tìm xe mới</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Tìm xe đã qua sử dụng</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Bảng giá & Brochure</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Cấu hình xe</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Khởi nghiệp & Khách hàng ưu tiên</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 mt-4 mt-md-0">
+                    <h5 class="text-uppercase">Tư vấn mua xe</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">Yêu cầu tư vấn</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Đăng ký lái thử</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Tìm Nhà phân phối gần nhất</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 mt-4 mt-md-0">
+                    <h5 class="text-uppercase">Dịch vụ</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">Ưu đãi dịch vụ</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Đặt hẹn dịch vụ</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Hướng dẫn sử dụng dành cho chủ sở hữu xe</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Phụ kiện chính hãng</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Bộ sưu tập Mercedes-Benz</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Triệu hồi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-wrap">
+                    <a href="#">Bản quyền nội dung</a>
+                    <a href="#">Cài đặt</a>
+                    <a href="#">Quyền riêng tư và bảo vệ dữ liệu</a>
+                    <a href="#">Thông tin pháp lý</a>
+                </div>
+                <div>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</body>
